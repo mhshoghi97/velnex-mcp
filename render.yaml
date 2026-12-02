@@ -1,0 +1,29 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: New → Blueprint → connect this repo
+services:
+  - type: web
+    name: velnex-mcp
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm install && npm run build
+    startCommand: node dist/http.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VELNEX_HTTP_HOST
+        value: "0.0.0.0"
+      - key: VELNEX_DATA_DIR
+        value: /var/data
+      # Optional overrides (usually auto via RENDER_EXTERNAL_URL):
+      # - key: VELNEX_PUBLIC_URL
+      #   value: https://velnex-mcp.onrender.com
+      - key: UNSPLASH_ACCESS_KEY
+        sync: false
+      - key: PAGESPEED_API_KEY
+        sync: false
+    disk:
+      name: velnex-data
+      mountPath: /var/data
+      sizeGB: 1

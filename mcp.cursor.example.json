@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "velnex": {
+      "command": "node",
+      "args": ["d:/Projects/velnex-mcp/dist/index.js"],
+      "env": {
+        "VELNEX_SITE_URL": "https://yoursite.com",
+        "VELNEX_USERNAME": "admin",
+        "VELNEX_APP_PASSWORD": "xxxx xxxx xxxx xxxx xxxx xxxx",
+        "VELNEX_DAILY_LIMIT": "2000"
+      }
+    }
+  }
+}
